@@ -2,69 +2,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JARVIS AI Assistant</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #050b16;
-      color: #00eaff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .panel { padding: 25px; width: 100%; }
-    h1 { letter-spacing: 7px; font-size: 38px; }
-    .orb {
-      width: 180px;
-      height: 180px;
-      margin: 35px auto;
-      border: 3px solid #00eaff;
-      border-radius: 50%;
-      box-shadow: 0 0 35px #00eaff;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      50% { transform: scale(1.08); box-shadow: 0 0 65px #00eaff; }
-    }
-    button {
-      background: #00d9ff;
-      border: 0;
-      border-radius: 30px;
-      padding: 15px 30px;
-      font-size: 17px;
-      font-weight: bold;
-    }
-    #status { margin: 25px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI Assistant</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle,#09243b,#020713 70%);
+ color:#00eaff;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+.panel{width:100%;padding:25px;max-width:500px}
+h1{letter-spacing:7px;font-size:35px;text-shadow:0 0 20px #00eaff}
+.subtitle{color:#7df7ff;letter-spacing:3px}
+.orb{
+ width:190px;height:190px;
+ border:3px solid #00eaff;
+ border-radius:50%;
+ margin:40px auto;
+ box-shadow:0 0 30px #00eaff,inset 0 0 25px #00eaff;
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;
+}
+.orb.active{animation:pulse 1s infinite}
+@keyframes pulse{
+ 50%{transform:scale(1.08);box-shadow:0 0 65px #00eaff}
+}
+.status{margin:20px;font-size:15px}
+button,select,input{
+ border:1px solid #00eaff;
+ background:#061a2b;color:#00eaff;
+ padding:14px;border-radius:30px;
+ margin:7px;font-size:15px;
+}
+button{cursor:pointer}
+button:hover{background:#00c9e8;color:#00111c}
+input{width:90%;border-radius:12px}
+#reply{min-height:45px;margin:20px 0;color:white}
+.small{font-size:12px;color:#8bbbc8}
+</style>
 </head>
+
 <body>
-  <div class="panel">
-    <h1>J.A.R.V.I.S</h1>
-    <p>PERSONAL AI ASSISTANT</p>
-    <div class="orb"></div>
-    <p id="status">SYSTEM ONLINE</p>
-    <button onclick="startJarvis()">START JARVIS</button>
-  </div>
-  <script>
-    function startJarvis() {
-      const status = document.getElementById("status");
-      if (!("speechSynthesis" in window)) {
-        status.innerText = "Speech not supported";
-        return;
-      }
-      status.innerText = "JARVIS ACTIVATED";
-      const speech = new SpeechSynthesisUtterance(
-        "Hello Sir. Jarvis system is ready."
-      );
-      speech.lang = "en-IN";
-      speechSynthesis.speak(speech);
-    }
-  </script>
+<div class="panel">
+
+<h1>J.A.R.V.I.S</h1>
+<div class="subtitle">PERSONAL AI ASSISTANT</div>
+
+<div class="orb" id="orb">◉</div>
+
+<div class="status" id="status">SYSTEM ONLINE</div>
+
+<button onclick="startJarvis()">START JARVIS</button>
+
+<br>
+
+<select id="language">
+<option value="both">Hindi + English</option>
+<option value="hi-IN">Hindi</option>
+<option value="en-IN">English</option>
+</select>
+
+<br>
+
+<input id="command" placeholder="Type your command here...">
+
+<br>
+<button onclick="sendCommand()">SEND</button>
+<button onclick="listen()">🎙 MIC</button>
+<button onclick="stopJarvis()">STOP</button>
+
+<div id="reply">Waiting for your command...</div>
+
+<div class="small">JARVIS PERSONAL VOICE SYSTEM</div>
+
+</div>
+
+<script>
+const statusText=document.getElementById("status");
+const orb=document.getElementById("orb");
+const reply=document.getElementById("reply");
+const input=document.getElementById("command");
+const language=document.getElementById("language");
+
+let recognition=null;
+
+function speak(text,lang="en-IN"){
+ window.speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang=lang;
+ speech.rate=0.9;
+ speech.pitch=1;
+ window.speechSynthesis.speak(speech);
+}
+
+function startJarvis(){
+ statusText.innerText="JARVIS ACTIVATED";
+ reply.innerText="Welcome Sir!";
+ speak("Hello Sir, Jarvis system is ready.","en-IN");
+
+ setTimeout(()=>{
+  speak("नमस्ते सर, आपका जार्विस सिस्टम तैयार है।","hi-IN");
+ },2500);
+}
+
+function listen(){
+ const SpeechRecognition=
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  statusText.innerText="VOICE RECOGNITION NOT SUPPORTED";
+  reply.innerText="Please use Chrome browser on Android.";
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang=language.value==="both"?"hi-IN":language.value;
+ recognition.interimResults=false;
+ recognition.continuous=false;
+
+ recognition.onstart=()=>{
+  statusText.innerText="LISTENING...";
+  orb.classList.add("active");
+ };
+
+ recognition.onresult=(event)=>{
+  const text=event.results[0][0].transcript;
+  input.value=text;
+  sendCommand();
+ };
+
+ recognition.onerror=()=>{
+  statusText.innerText="MICROPHONE ERROR";
+  orb.classList.remove("active");
+ };
+
+ recognition.onend=()=>{
+  orb.classList.remove("active");
+  if(statusText.innerText==="LISTENING...")
+   statusText.innerText="SYSTEM ONLINE";
+ };
+
+ try{recognition.start();}
+ catch(e){statusText.innerText="PLEASE TRY AGAIN";}
+}
+
+function sendCommand(){
+ const text=input.value.trim().toLowerCase();
+ if(!text)return;
+
+ let answer="";
+ let lang="en-IN";
+
+ if(text.includes("hello")||text.includes("hi")||text.includes("नमस्ते")){
+  answer="Hello Sir! How can I help you?";
+  if(text.includes("नमस्ते")) {
+   answer="नमस्ते सर! मैं आपकी क्या सहायता कर सकता हूँ?";
+   lang="hi-IN";
+  }
+ }
+ else if(text.includes("time")||text.includes("समय")){
+  answer="The current time is "+new Date().toLocaleTimeString();
+ }
+ else if(text.includes("date")||text.includes("तारीख")){
+  answer="Today's date is "+new Date().toLocaleDateString();
+ }
+ else if(text.includes("your name")||text.includes("नाम")){
+  answer="I am Jarvis, your personal voice assistant.";
+ }
+ else if(text.includes("how are you")||text.includes("कैसे हो")){
+  answer="I am fine Sir. All systems are working.";
+ }
+ else{
+  answer="Sir, I heard you. Advanced AI connection is not configured yet.";
+ }
+
+ reply.innerText=answer;
+ speak(answer,lang);
+}
+
+function stopJarvis(){
+ if(recognition)recognition.stop();
+ window.speechSynthesis.cancel();
+ orb.classList.remove("active");
+ statusText.innerText="SYSTEM STANDBY";
+ reply.innerText="Jarvis stopped.";
+}
+</script>
 </body>
 </html>
+
