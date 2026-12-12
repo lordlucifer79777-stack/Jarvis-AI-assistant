@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,482 +5,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#020817">
 <title>Hey JARVIS AI Dashboard</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
- --blue:#00bfff;
- --cyan:#00fff0;
- --purple:#8b45ff;
- --bg:#020817;
-}
-body{
- margin:0;background:var(--bg);color:white;
- font-family:Arial,sans-serif;min-height:100vh;
- overflow-x:hidden;
-}
-button{cursor:pointer;color:white}
-.topbar{
- min-height:85px;display:flex;align-items:center;
- justify-content:space-between;padding:15px 25px;
- border-bottom:1px solid #0878bb;
- background:#020817eF;gap:15px;
-}
-.brand{display:flex;align-items:center;gap:15px}
-.logo{font-size:42px;color:#00cfff}
-.brand h1{margin:0;color:#fff;font-size:25px}
-.brand small{color:#8bbbdc}
-.time{text-align:right;color:#8bdcff}
-.time strong{font-size:23px;color:white}
-.layout{
- display:grid;grid-template-columns:90px 1fr;
- min-height:calc(100vh - 85px);
-}
-.sidebar{
- background:#06132a;border-right:1px solid #075e9b;
- display:flex;flex-direction:column;align-items:center;
- padding:15px 5px;gap:12px;
-}
-.nav{
- width:75px;padding:14px 3px;text-align:center;
- border:1px solid transparent;border-radius:12px;
- color:#a9caff;font-size:12px;
- background:transparent;
-}
-.nav span{display:block;font-size:24px;margin-bottom:8px}
-.nav.active,.nav:hover{
- border-color:#00bfff;color:#fff;
- background:#0877bc44;box-shadow:0 0 18px #00aaff55;
-}
-.power{margin-top:auto;color:#ff536e}
-.dashboard{
- padding:15px;display:grid;
- grid-template-columns:1fr 1.2fr 1fr;
- gap:15px;max-width:1600px;width:100%;margin:auto;
-}
-.panel{
- background:linear-gradient(145deg,#091c37eF,#030d21f5);
- border:1px solid #087ac7;border-radius:18px;
- padding:16px;margin-bottom:15px;
- box-shadow:0 0 15px #007bff25;
-}
-.panel h3{
- font-size:15px;margin:0 0 17px;
- border-bottom:1px solid #17517c;padding-bottom:12px;
-}
-.good{color:#37ff9b;float:right;font-size:12px}
-.stats{display:flex;justify-content:space-around;gap:8px}
-.stat{text-align:center;flex:1}
-.gauge{
- width:78px;height:78px;border-radius:50%;
- border:5px solid #00dfff;
- border-right-color:#1b3d6b;
- display:flex;align-items:center;justify-content:center;
- margin:auto;font-weight:bold;
- box-shadow:0 0 10px #00bfff55;
-}
-.stat:nth-child(2) .gauge{border-color:#277dff;border-right-color:#17304e}
-.stat:nth-child(3) .gauge{border-color:#36e98d;border-right-color:#17304e}
-.stat p{font-size:12px;color:#b8d9ff}
-.control-buttons{
- display:flex;justify-content:space-around;gap:5px;
-}
-.circle-btn{
- width:62px;height:62px;border-radius:50%;
- background:#071d3c;border:1px solid #078fff;
- font-size:23px;box-shadow:0 0 12px #0088ff33;
-}
-.circle-btn:hover{background:#075b9c}
-.center{text-align:center;position:relative}
-.sphere-wrap{
- width:270px;height:270px;margin:20px auto;
- display:flex;align-items:center;justify-content:center;
- position:relative;
-}
-.sphere{
- width:210px;height:210px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#7cfaff,#087bff 25%,#071b60 60%,#020719);
- border:3px solid #31dcff;
- box-shadow:0 0 30px #00aaff,0 0 75px #174aff,inset 0 0 35px #a6ffff;
- display:flex;align-items:center;justify-content:center;
- font-size:75px;color:white;
- animation:float 3s infinite ease-in-out;
-}
-.orbit{
- position:absolute;width:260px;height:90px;
- border:3px solid #3e9cff;border-radius:50%;
- transform:rotate(-20deg);
- box-shadow:0 0 18px #008bff;
- animation:spin 8s linear infinite;
-}
-.orbit.two{transform:rotate(55deg);width:290px;height:110px}
-@keyframes spin{to{rotate:360deg}}
-@keyframes float{50%{transform:translateY(-8px)}}
-.listen-box{
- border:2px solid #087bff;border-radius:35px;
- padding:15px 8px;margin:15px auto;
- box-shadow:0 0 25px #006bff66;
- background:#040d26;
-}
-.listen-box h2{font-size:20px;margin:0}
-.wave{
- display:flex;align-items:center;justify-content:center;
- height:45px;gap:4px;margin:5px;
-}
-.wave i{
- display:block;width:4px;height:12px;
- border-radius:5px;background:#00edff;
- animation:wave .7s infinite alternate;
-}
-.wave i:nth-child(3n){animation-delay:.2s;background:#a14dff}
-.wave i:nth-child(2n){animation-delay:.4s}
-@keyframes wave{to{height:38px}}
-#reply{
- min-height:40px;color:#a9eaff;
- line-height:1.5;font-size:13px;
-}
-.quick{
- display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
-}
-.quick button{
- min-height:95px;background:#071d42;
- border:1px solid #1268b4;border-radius:12px;
- font-size:24px;color:#00cfff;
-}
-.quick small{display:block;font-size:11px;color:white;margin-top:8px}
-.quick button:hover{box-shadow:0 0 15px #008bff}
-.info{font-size:13px;line-height:2;color:#c5ddff}
-.tip{color:#ffdc43;font-size:16px}
-input{
- width:100%;padding:13px;border-radius:8px;
- background:#030c20;border:1px solid #087ac7;
- color:white;margin:7px 0;
-}
-.action{
- padding:11px;background:#075ba0;
- border:1px solid #00bfff;border-radius:8px;
-}
-.activity{display:flex;justify-content:space-around;text-align:center}
-.activity strong{display:block;font-size:20px;color:#00eaff}
-.activity small{color:#a9cfff}
+:root{--blue:#087bff;--cyan:#00eaff;--purple:#9b55ff;--bg:#020817}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;color:white}
+.topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #0878bb;background:#020817;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{font-size:40px;color:var(--cyan)}.brand h1{margin:0;font-size:22px}.brand small{color:#8bbbdc}.time{text-align:right;color:#8bdcff;font-size:12px}.time strong{display:block;font-size:18px;color:white}
+.layout{display:grid;grid-template-columns:88px 1fr;min-height:calc(100vh - 78px)}
+.sidebar{background:#06132a;border-right:1px solid #075e9b;display:flex;flex-direction:column;align-items:center;padding:12px 5px;gap:9px}
+.nav{width:76px;padding:12px 3px;text-align:center;border:1px solid transparent;border-radius:12px;color:#a9caff;font-size:12px;background:transparent}
+.nav span{display:block;font-size:23px;margin-bottom:6px}.nav.active,.nav:hover{border-color:var(--cyan);color:#fff;background:#0877bc44;box-shadow:0 0 15px #00aaff44}.power{margin-top:auto;color:#ff637c}
+main{width:100%;max-width:1500px;margin:auto;padding:14px}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px}
+.panel{background:linear-gradient(145deg,#091c37,#030d21);border:1px solid #087ac7;border-radius:17px;padding:15px;margin-bottom:14px;box-shadow:0 0 15px #007bff20}
+.panel h3{font-size:15px;margin:0 0 14px;border-bottom:1px solid #17517c;padding-bottom:11px}
+.good{color:#37ff9b;float:right;font-size:12px}.info{font-size:13px;line-height:1.7;color:#c5ddff}
+.stats{display:flex;justify-content:space-around;gap:8px}.stat{text-align:center;flex:1}.gauge{width:70px;height:70px;border-radius:50%;border:5px solid var(--cyan);border-right-color:#1b3d6b;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:bold;font-size:13px}.stat:nth-child(2) .gauge{border-color:#277dff;border-right-color:#17304e}.stat:nth-child(3) .gauge{border-color:#36e98d;border-right-color:#17304e}.stat p{font-size:12px;color:#b8d9ff}
+.center{text-align:center}.sphere-wrap{width:245px;height:245px;margin:8px auto 16px;display:flex;align-items:center;justify-content:center;position:relative}.sphere{width:185px;height:185px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7cfaff,#087bff 25%,#071b60 60%,#020719);border:3px solid #31dcff;box-shadow:0 0 30px #00aaff,0 0 65px #174aff,inset 0 0 35px #a6ffff;display:flex;align-items:center;justify-content:center;font-size:65px;animation:float 3s infinite ease-in-out}.orbit{position:absolute;width:235px;height:82px;border:3px solid #3e9cff;border-radius:50%;transform:rotate(-20deg);box-shadow:0 0 18px #008bff;animation:spin 8s linear infinite}.orbit.two{transform:rotate(55deg);width:255px;height:100px}@keyframes spin{to{rotate:360deg}}@keyframes float{50%{transform:translateY(-7px)}}
+.listen-box{border:2px solid var(--blue);border-radius:28px;padding:16px 10px;margin:10px auto 15px;box-shadow:0 0 22px #006bff55;background:#040d26}.listen-box h2{font-size:19px;margin:0}.wave{display:flex;align-items:center;justify-content:center;height:38px;gap:4px;margin:6px}.wave i{display:block;width:4px;height:12px;border-radius:5px;background:var(--cyan);animation:wave .7s infinite alternate}.wave i:nth-child(3n){animation-delay:.2s;background:#a14dff}.wave i:nth-child(2n){animation-delay:.4s}@keyframes wave{to{height:32px}}
+#reply{min-height:38px;color:#a9eaff;line-height:1.5;font-size:13px}
+.action{padding:11px 14px;background:#075ba0;border:1px solid var(--cyan);border-radius:9px;margin:4px}.action:hover{box-shadow:0 0 13px #008bff}
+input{width:100%;padding:12px;border-radius:8px;background:#030c20;border:1px solid #087ac7;color:white;margin:7px 0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{min-height:78px;background:#071d42;border:1px solid #1268b4;border-radius:11px;font-size:22px;color:var(--cyan)}.quick small{display:block;font-size:10px;color:white;margin-top:7px}
+.control-buttons{display:flex;justify-content:space-around;gap:5px}.circle-btn{width:55px;height:55px;border-radius:50%;background:#071d3c;border:1px solid #078fff;font-size:21px}
+.activity{display:flex;justify-content:space-around;text-align:center}.activity strong{display:block;font-size:20px;color:var(--cyan)}.activity small{color:#a9cfff}
+.tip{color:#ffdc43}.status{font-size:13px;color:#a9eaff;overflow-wrap:anywhere}.hidden{display:none!important}
 .footer{text-align:center;color:#487ca7;font-size:10px;padding:15px}
-@media(max-width:1000px){
- .dashboard{grid-template-columns:1fr 1fr}
- .center{grid-column:1/-1;grid-row:1}
-}
-@media(max-width:600px){
- .topbar{padding:12px}
- .brand h1{font-size:19px}
- .brand small{font-size:10px}
- .time strong{font-size:15px}
- .layout{grid-template-columns:1fr}
- .sidebar{
-  position:sticky;top:0;z-index:10;
-  flex-direction:row;justify-content:space-around;
-  padding:5px;overflow-x:auto;
- }
- .nav{min-width:55px;width:auto;padding:8px 5px}
- .nav span{font-size:20px;margin-bottom:3px}
- .dashboard{display:flex;flex-direction:column;padding:10px;gap:0}
- .center{order:-1}
- .sphere-wrap{width:230px;height:230px}
- .sphere{width:175px;height:175px}
- .quick{grid-template-columns:repeat(4,1fr)}
- .quick button{min-height:78px;font-size:20px}
- .gauge{width:65px;height:65px;font-size:13px}
-}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}}
+@media(max-width:600px){.topbar{padding:10px}.brand h1{font-size:19px}.time strong{font-size:15px}.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:10;flex-direction:row;justify-content:space-around;padding:5px;overflow-x:auto}.nav{min-width:53px;width:auto;padding:7px 4px;font-size:10px}.nav span{font-size:19px;margin-bottom:3px}.power{margin-top:0}.grid{display:flex;flex-direction:column}.center{order:-1}main{padding:9px}.sphere-wrap{width:220px;height:220px}.sphere{width:165px;height:165px}.quick{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
- <div class="brand">
-  <div class="logo">∞</div>
-  <div>
-   <h1>Hey JARVIS</h1>
-   <small>Your Personal AI Assistant</small>
-  </div>
- </div>
- <div class="time">
-  <div id="date"></div>
-  <strong id="clock"></strong>
- </div>
+ <div class="brand"><div class="logo">∞</div><div><h1>Hey JARVIS</h1><small>Your Personal AI Assistant</small></div></div>
+ <div class="time"><div id="date"></div><strong id="clock"></strong></div>
 </header>
-
 <div class="layout">
-
-<nav class="sidebar">
- <button class="nav active" onclick="showTab('Home')"><span>⌂</span>Home</button>
- <button class="nav" onclick="showTab('Assistant')"><span>♟</span>Assistant</button>
- <button class="nav" onclick="showTab('Tools')"><span>▦</span>Tools</button>
- <button class="nav" onclick="showTab('Settings')"><span>⚙</span>Settings</button>
- <button class="nav" onclick="showTab('About')"><span>ⓘ</span>About</button>
- <button class="nav power" onclick="stopJarvis()"><span>⏻</span>Power</button>
+<nav class="sidebar" aria-label="Main navigation">
+ <button class="nav active" data-page="home"><span>⌂</span>Home</button>
+ <button class="nav" data-page="assistant"><span>♟</span>Assistant</button>
+ <button class="nav" data-page="tools"><span>▦</span>Tools</button>
+ <button class="nav" data-page="settings"><span>⚙</span>Settings</button>
+ <button class="nav" data-page="about"><span>ⓘ</span>About</button>
+ <button class="nav power" id="powerButton"><span>⏻</span>Power</button>
 </nav>
-
-<main class="dashboard">
-
-<!-- LEFT -->
-<section>
-
-<div class="panel">
- <h3>💚 System Status <span class="good">All Good ✓</span></h3>
- <div class="stats">
-  <div class="stat"><div class="gauge">28%</div><p>CPU*</p></div>
-  <div class="stat"><div class="gauge">62%</div><p>RAM*</p></div>
-  <div class="stat"><div class="gauge" id="battery">--%</div><p>Battery</p></div>
+<main>
+<section id="page-home" class="page active">
+ <div class="grid">
+  <section>
+   <div class="panel"><h3>💚 System Status <span class="good">Dashboard ready ✓</span></h3><div class="stats"><div class="stat"><div class="gauge">--</div><p>CPU*</p></div><div class="stat"><div class="gauge">--</div><p>RAM*</p></div><div class="stat"><div class="gauge" id="battery">--%</div><p>Battery</p></div></div><p class="info">*CPU and RAM are demo placeholders; browser pages cannot read exact device usage.</p></div>
+   <div class="panel"><h3>🎙 Voice Control</h3><div class="control-buttons"><button class="circle-btn" id="voiceButton">🎙</button><button class="circle-btn" id="pauseButton">Ⅱ</button><button class="circle-btn" id="stopButton">■</button></div><p class="info" style="text-align:center">Listen · Pause speech · Stop</p></div>
+  </section>
+  <section class="center">
+   <div class="sphere-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="sphere">🎙</div></div>
+   <div class="listen-box"><h2 id="listenText">System Ready</h2><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="reply">How can I help you today?</p></div>
+   <button class="action" id="activateButton">▶ ACTIVATE JARVIS</button><button class="action" id="speakButton">🎙 SPEAK</button>
+   <div class="panel" style="margin-top:17px"><h3>AI COMMUNICATION</h3><input id="message" placeholder="Ask JARVIS anything..."><button class="action" id="sendButton">SEND COMMAND</button></div>
+  </section>
+  <section>
+   <div class="panel"><h3>⚡ Quick Actions</h3><div class="quick"><button data-command="Search the web for information">⌕<small>Search Web</small></button><button data-command="Open music">▶<small>Music</small></button><button data-command="Open video">▣<small>Video</small></button><button data-command="Open calculator">▦<small>Calculator</small></button><button data-command="Open notes">▤<small>Notes</small></button><button data-command="Show my tools">◎<small>Tools</small></button><button data-command="Travel information">✈<small>Travel</small></button><button data-command="Tell me a tip">★<small>Daily Tip</small></button></div></div>
+   <div class="panel"><h3>ⓘ Information <span class="good">● Live</span></h3><div class="tip">💡 Tip of the Day</div><p class="info">Dream Big, Plan Smart, Achieve More.</p><hr style="border-color:#16466b"><p class="info">Weather and calendar services are not connected yet.</p></div>
+   <div class="panel"><h3>📊 Today's Activity</h3><div class="activity"><div><strong>✓</strong><b id="taskCount">0</b><br><small>Commands</small></div><div><strong>◷</strong><b>Live</b><br><small>Session</small></div><div><strong>★</strong><b>--</b><br><small>Efficiency</small></div></div></div>
+  </section>
  </div>
-</div>
-
-<div class="panel">
- <h3>🎙 Voice Control</h3>
- <div class="control-buttons">
-  <button class="circle-btn" onclick="listen()">🎙</button>
-  <button class="circle-btn" onclick="pauseVoice()">Ⅱ</button>
-  <button class="circle-btn" onclick="stopVoice()">■</button>
-  <button class="circle-btn" onclick="listen()">〽</button>
- </div>
- <div class="info" style="text-align:center">
-  Mute &nbsp;&nbsp; Pause &nbsp;&nbsp; Stop &nbsp;&nbsp; Voice
- </div>
-</div>
-
-<div class="panel">
- <h3>🎵 Now Playing</h3>
- <p>JARVIS Music Player</p>
- <p class="info">Connect your music app to play music.</p>
- <button class="action" onclick="alert('Music integration coming soon')">OPEN MUSIC</button>
-</div>
-
 </section>
-
-<!-- CENTER -->
-<section class="center">
-
-<div class="sphere-wrap">
- <div class="orbit"></div>
- <div class="orbit two"></div>
- <div class="sphere">🎙</div>
-</div>
-
-<div class="listen-box">
- <h2 id="listenText">System Ready</h2>
- <div class="wave">
-  <i></i><i></i><i></i><i></i><i></i>
-  <i></i><i></i><i></i><i></i><i></i>
-  <i></i><i></i><i></i><i></i><i></i>
-  <i></i><i></i><i></i><i></i><i></i>
- </div>
- <p id="reply">How can I help you today?</p>
-</div>
-
-<button class="action" onclick="startJarvis()">▶ ACTIVATE JARVIS</button>
-<button class="action" onclick="listen()">🎙 SPEAK</button>
-
-<div class="panel" style="margin-top:20px">
- <h3>AI COMMUNICATION</h3>
- <input id="message" placeholder="Ask JARVIS anything...">
- <button class="action" onclick="sendMessage()">SEND COMMAND</button>
-</div>
-
+<section id="page-assistant" class="page">
+ <div class="panel"><h2>🎙 Assistant</h2><p class="info">Use the microphone or type a command. Your browser may ask for microphone permission.</p><input id="assistantMessage" placeholder="Type a message for JARVIS"><button class="action" id="assistantSend">SEND</button><button class="action" id="assistantListen">🎙 START LISTENING</button><p id="assistantReply" class="status">Assistant is ready.</p></div>
 </section>
-
-<!-- RIGHT -->
-<section>
-
-<div class="panel">
- <h3>⚡ Quick Actions</h3>
- <div class="quick">
-  <button onclick="quick('Search the web for information')">⌕<small>Search Web</small></button>
-  <button onclick="quick('Open music')">▶<small>Play Music</small></button>
-  <button onclick="quick('Open video')">▣<small>Watch Video</small></button>
-  <button onclick="quick('Open smart home')">⌂<small>Smart Home</small></button>
-  <button onclick="quick('Open calculator')">▦<small>Calculator</small></button>
-  <button onclick="quick('Open notes')">▤<small>Notes</small></button>
-  <button onclick="quick('Open apps')">◎<small>Open Apps</small></button>
-  <button onclick="quick('Travel information')">✈<small>Travel Info</small></button>
- </div>
-</div>
-
-<div class="panel">
- <h3>ⓘ Information <span class="good">● Live</span></h3>
- <div class="tip">💡 Tip of the Day</div>
- <p class="info">Dream Big, Plan Smart, Achieve More.</p>
- <hr style="border-color:#16466b">
- <p class="info">Next Event: No Upcoming Event</p>
- <p class="info">Weather: Connect weather service</p>
-</div>
-
-<div class="panel">
- <h3>📊 Today's Activity</h3>
- <div class="activity">
-  <div><strong>✓</strong><b>0</b><br><small>Tasks Done</small></div>
-  <div><strong>◷</strong><b>--</b><br><small>Active Time</small></div>
-  <div><strong>★</strong><b>--</b><br><small>Efficiency</small></div>
- </div>
-</div>
-
-<div class="panel">
- <h3>⚙ Backend Connection</h3>
- <input id="apiURL" placeholder="Cloudflare Worker URL">
- <button class="action" onclick="saveURL()">SAVE CONNECTION</button>
- <p class="info" id="apiStatus">Backend: Not Connected</p>
-</div>
-
+<section id="page-tools" class="page">
+ <div class="panel"><h2>▦ Tools</h2><p class="info">These are browser-based shortcuts. They do not control other apps automatically.</p><div class="quick"><button id="toolCalculator">＋<small>Calculator</small></button><button id="toolSearch">⌕<small>Web Search</small></button><button id="toolNotes">▤<small>Notes</small></button><button id="toolDate">◷<small>Date & Time</small></button></div><div id="toolOutput" class="status"></div></div>
+</section>
+<section id="page-settings" class="page">
+ <div class="panel"><h2>⚙ Settings</h2><h3>Backend Connection</h3><p class="info">Paste the HTTPS URL of your deployed Cloudflare Worker (not the GitHub Pages dashboard URL).</p><input id="apiURL" placeholder="https://your-worker.your-subdomain.workers.dev"><button class="action" id="saveURL">SAVE CONNECTION</button><button class="action" id="testURL">TEST CONNECTION</button><p id="apiStatus" class="status">Backend: Not tested</p></div>
+ <div class="panel"><h3>Voice Settings</h3><label class="info"><input id="voiceEnabled" type="checkbox" checked style="width:auto"> Speak replies aloud</label><p class="info">Voice recognition support depends on your browser and connection.</p></div>
+</section>
+<section id="page-about" class="page">
+ <div class="panel"><h2>ⓘ About JARVIS</h2><p class="info">Hey JARVIS is your personal assistant dashboard interface.</p><p class="info">Version 4.1 · Mobile-friendly interface</p><p class="info">The dashboard UI, browser voice controls and backend AI service are separate parts. AI replies require a correctly configured Worker and AI provider.</p></div>
 </section>
 </main>
 </div>
-
-<div class="footer">
-HEY JARVIS • PERSONAL AI CONTROL SYSTEM • VERSION 4.0
-<br>* CPU and RAM are decorative demo values, not actual device readings.
-</div>
-
+<div class="footer">HEY JARVIS • PERSONAL AI CONTROL SYSTEM • VERSION 4.1</div>
 <script>
-let active=false;
-let recognition=null;
-let apiURL=localStorage.getItem("jarvis_api")||"";
-
-document.getElementById("apiURL").value=apiURL;
-
-function updateTime(){
- let d=new Date();
- document.getElementById("clock").innerText=
- d.toLocaleTimeString();
- document.getElementById("date").innerText=
- d.toDateString();
-}
-setInterval(updateTime,1000);
-updateTime();
-
-if(navigator.getBattery){
- navigator.getBattery().then(b=>{
-  function battery(){
-   document.getElementById("battery").innerText=
-   Math.round(b.level*100)+"%";
-  }
-  battery();
-  b.addEventListener("levelchange",battery);
- }).catch(()=>{});
-}
-
-function startJarvis(){
- active=true;
- document.getElementById("listenText").innerText="JARVIS ACTIVE";
- document.getElementById("reply").innerText="I am ready to assist you.";
- speak("Hello. Jarvis is now online.");
-}
-
-function stopJarvis(){
- active=false;
- stopVoice();
- document.getElementById("listenText").innerText="SYSTEM OFFLINE";
-}
-
-function speak(text){
- let s=new SpeechSynthesisUtterance(text);
- s.lang="en-IN";
- speechSynthesis.cancel();
- speechSynthesis.speak(s);
-}
-
-function pauseVoice(){
- if(speechSynthesis.speaking){
-  if(speechSynthesis.paused)speechSynthesis.resume();
-  else speechSynthesis.pause();
- }
-}
-
-function stopVoice(){
- if(recognition)recognition.stop();
- speechSynthesis.cancel();
- document.getElementById("listenText").innerText="SYSTEM READY";
-}
-
-function listen(){
- const SR=window.SpeechRecognition||
- window.webkitSpeechRecognition;
- if(!SR){
-  alert("Use Chrome and allow microphone permission.");
-  return;
- }
- if(recognition)recognition.stop();
- recognition=new SR();
- recognition.lang="en-IN";
- recognition.continuous=false;
- recognition.onstart=()=>{
-  document.getElementById("listenText").innerText="Listening...";
- };
- recognition.onresult=e=>{
-  document.getElementById("message").value=
-  e.results[0][0].transcript;
-  sendMessage();
- };
- recognition.onerror=()=>{
-  document.getElementById("listenText").innerText="Voice Error";
- };
- recognition.onend=()=>{
-  if(active)document.getElementById("listenText").innerText="JARVIS ACTIVE";
- };
- recognition.start();
-}
-
-function saveURL(){
- let url=document.getElementById("apiURL").value.trim();
- if(!url.startsWith("https://")){
-  alert("Enter a valid HTTPS Worker URL");
-  return;
- }
- apiURL=url;
- localStorage.setItem("jarvis_api",url);
- document.getElementById("apiStatus").innerText="Backend URL Saved";
-}
-
-async function sendMessage(){
- let msg=document.getElementById("message").value.trim();
- if(!msg)return;
-
- document.getElementById("reply").innerText="JARVIS is processing...";
- if(!apiURL){
-  document.getElementById("reply").innerText="Please configure your Worker URL.";
-  return;
- }
- try{
-  let res=await fetch(apiURL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    messages:[{role:"user",content:msg}]
-   })
-  });
-  let data=await res.json();
-  if(!res.ok)throw Error("Backend error");
-  let answer=data.reply||data.response||"Command received.";
-  document.getElementById("reply").innerText=answer;
-  speak(answer);
- }catch(e){
-  document.getElementById("reply").innerText=
-  "Connection error. Check your Worker API format.";
- }
-}
-
-function quick(msg){
- document.getElementById("message").value=msg;
- sendMessage();
-}
-
-function showTab(name){
- document.getElementById("reply").innerText=
- name+" section selected.";
- document.getElementById("listenText").innerText=name.toUpperCase();
-}
+let active=false, recognition=null, apiURL=localStorage.getItem("jarvis_api")||"";
+const $=id=>document.getElementById(id);
+$("apiURL").value=apiURL;
+function updateTime(){const d=new Date();$("clock").textContent=d.toLocaleTimeString();$("date").textContent=d.toDateString()}
+updateTime();setInterval(updateTime,1000);
+if(navigator.getBattery){navigator.getBattery().then(b=>{const paint=()=>$("battery").textContent=Math.round(b.level*100)+"%";paint();b.addEventListener("levelchange",paint)}).catch(()=>{})}
+function showTab(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+name).classList.add("active");document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.page)));
+function speak(text){if(!$("voiceEnabled").checked||!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";speechSynthesis.cancel();speechSynthesis.speak(u)}
+function startJarvis(){active=true;$("listenText").textContent="JARVIS ACTIVE";$("reply").textContent="I am ready to assist you.";speak("Hello. JARVIS is ready.");}
+function stopVoice(){if(recognition){recognition.onend=null;try{recognition.stop()}catch(e){}recognition=null}if("speechSynthesis"in window)speechSynthesis.cancel()}
+function stopJarvis(){active=false;stopVoice();$("listenText").textContent="SYSTEM OFFLINE";$("reply").textContent="JARVIS is paused."}
+function pauseVoice(){if(!("speechSynthesis"in window))return;if(speechSynthesis.speaking){speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()}}
+function listen(target="message"){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Speech recognition is not supported here. Try Chrome and allow microphone permission.");return}if(recognition){try{recognition.stop()}catch(e){}}recognition=new SR();recognition.lang="en-IN";recognition.continuous=false;recognition.onstart=()=>{$("listenText").textContent="Listening..."};recognition.onresult=e=>{const words=e.results[0][0].transcript;$(target).value=words;sendMessage(target)};recognition.onerror=e=>{$("reply").textContent="Voice error: "+e.error};recognition.onend=()=>{if(active)$("listenText").textContent="JARVIS ACTIVE"};try{recognition.start()}catch(e){$("reply").textContent="Microphone could not start. Try again."}}
+async function sendMessage(inputId="message"){const msg=$(inputId).value.trim();if(!msg)return;const replyId=inputId==="assistantMessage"?"assistantReply":"reply";$(replyId).textContent="JARVIS is processing...";if(!apiURL){$(replyId).textContent="Please open Settings and save your Cloudflare Worker URL.";return}try{const res=await fetch(apiURL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:msg}]})});const raw=await res.text();let data;try{data=JSON.parse(raw)}catch(e){throw new Error("Worker returned non-JSON data. Check the Worker code.")}if(!res.ok)throw new Error(data.error||("Worker HTTP "+res.status));const answer=data.reply||data.response||data.message;if(typeof answer!=="string"||!answer.trim()){throw new Error("Worker is online, but it did not return an AI reply. Its POST API needs to return {reply:'...'} or {response:'...'} .")}$(replyId).textContent=answer;speak(answer);$("taskCount").textContent=String(Number($("taskCount").textContent)+1)}catch(e){$(replyId).textContent="Connection problem: "+e.message}}
+$("activateButton").addEventListener("click",startJarvis);$("speakButton").addEventListener("click",()=>listen());$("voiceButton").addEventListener("click",()=>listen());$("pauseButton").addEventListener("click",pauseVoice);$("stopButton").addEventListener("click",stopVoice);$("powerButton").addEventListener("click",stopJarvis);$("sendButton").addEventListener("click",()=>sendMessage());$("assistantSend").addEventListener("click",()=>sendMessage("assistantMessage"));$("assistantListen").addEventListener("click",()=>listen("assistantMessage"));
+$("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});$("assistantMessage").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage("assistantMessage")});
+document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{$("message").value=b.dataset.command;sendMessage()}));
+$("saveURL").addEventListener("click",()=>{const u=$("apiURL").value.trim();try{const parsed=new URL(u);if(parsed.protocol!=="https:")throw 0;apiURL=u;localStorage.setItem("jarvis_api",u);$("apiStatus").textContent="Worker URL saved. Tap TEST CONNECTION next."}catch(e){$("apiStatus").textContent="Enter a valid HTTPS Worker URL."}});
+$("testURL").addEventListener("click",async()=>{if(!apiURL){$("apiStatus").textContent="Save the Worker URL first.";return}$("apiStatus").textContent="Testing...";try{const r=await fetch(apiURL,{method:"GET"});const t=await r.text();$("apiStatus").textContent=r.ok?"Worker reachable. GET response: "+t.slice(0,180):"Worker responded with HTTP "+r.status+". Check its GET route."}catch(e){$("apiStatus").textContent="Could not reach Worker: "+e.message}});
+$("toolCalculator").addEventListener("click",()=>{$("toolOutput").innerHTML='<input id="calcInput" placeholder="Example: 12*5+4"><button class="action" id="calcRun">CALCULATE</button><span id="calcResult"></span>'; $("calcRun").onclick=()=>{const s=$("calcInput").value.trim();if(!/^[0-9+\-*/(). %]+$/.test(s)){$("calcResult").textContent="Use numbers and basic operators only.";return}try{$("calcResult").textContent=" Result: "+Function('"use strict";return ('+s+')')()}catch(e){$("calcResult").textContent=" Invalid expression."}}});
+$("toolSearch").addEventListener("click",()=>{const q=prompt("What would you like to search?");if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener")});
+$("toolNotes").addEventListener("click",()=>{$("toolOutput").innerHTML='<textarea id="notesText" placeholder="Write notes here" style="width:100%;min-height:100px;background:#030c20;color:white;border:1px solid #087ac7;border-radius:8px;padding:10px"></textarea><p class="info">Notes stay in this page only; copy them before closing.</p>'});
+$("toolDate").addEventListener("click",()=>{$("toolOutput").textContent=new Date().toLocaleString()});
 </script>
-
-
-<!-- JARVIS Dashboard Update -->
-
-
 </body>
-        </html>
-        
+</html>
